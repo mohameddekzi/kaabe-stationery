@@ -1,0 +1,81 @@
+<body>
+<style>
+.demo{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1440px;margin:auto;padding:9px 18px;font-size:12.5px;color:#34496b;flex-wrap:wrap}
+.demo b{font-weight:800;letter-spacing:.06em}.demo .seg{flex:none}
+.seg{display:inline-flex;background:#d8e2f1;border-radius:999px;padding:3px;gap:2px}
+.seg button{white-space:nowrap;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12.5px;min-height:32px;color:#33435f}
+.seg button.on{background:#fff;color:var(--g);box-shadow:0 1px 4px #1232}
+.shell{max-width:1440px;margin:0 auto 24px;background:var(--bg);border-radius:22px;overflow:clip;box-shadow:0 14px 50px #1f3a2c1f;min-height:calc(100vh - 70px);display:flex;flex-direction:column}
+.frame .shell{max-width:410px;min-height:820px;border:9px solid #0a1a3d;border-radius:40px}
+.ann{background:var(--gd);color:#d6e8ff;font-size:12.5px;display:flex;justify-content:center;gap:28px;padding:8px 16px;flex-wrap:wrap}
+.ann span::before{content:'✦';color:var(--gold);margin-right:7px}
+.hd{background:#fffffff2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd1{display:flex;align-items:center;gap:22px;padding:14px max(3vw,16px);max-width:1440px;margin:auto}
+.wm{display:flex;align-items:center;gap:10px;font:800 22px/1 Manrope,sans-serif;color:var(--g);letter-spacing:.1em;white-space:nowrap}
+.wm .mk{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#2563eb,#0d2f7a);color:var(--gold);font-size:22px;letter-spacing:0;box-shadow:0 6px 14px #1747b640}
+.wm small{display:block;font:700 8.5px/1 Inter,sans-serif;letter-spacing:.24em;color:#7a8aa3;margin-top:5px}
+.srch{flex:1;display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:0 16px;background:#eff3f9;max-width:560px;margin:0 auto;transition:background .15s,border-color .15s}
+.srch:focus-within{background:#fff;border-color:var(--g);box-shadow:0 0 0 4px #1747b614}
+.srch input{border:0;background:transparent;outline:0;min-height:46px;width:100%;font-size:15px}
+.hact{display:flex;gap:8px;align-items:center}
+.ib{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;background:#eff3f9;color:var(--g);transition:background .15s}.ib:hover{background:#e2eaf6}
+.ib svg{width:20px;height:20px}
+.ib .ct{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:var(--gd);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+.kitchip{display:flex;align-items:center;gap:9px;border-radius:999px;padding:4px 14px 4px 4px;min-height:44px;font-size:13px;font-weight:700;color:var(--g);background:#eff3f9;max-width:230px}
+.kitchip .dots{display:flex}.kitchip .dots i{width:18px;height:36px;display:block}.kitchip .dots i:first-child{border-radius:18px 0 0 18px}.kitchip .dots i:last-child{border-radius:0 18px 18px 0}
+.kitchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dept{display:flex;gap:2px;padding:6px max(3vw,16px) 10px;overflow-x:auto;scrollbar-width:none;justify-content:center;max-width:1440px;margin:auto}
+.dept a{flex:none;padding:8px 14px;font-size:14px;font-weight:600;color:#33435f;text-decoration:none;border-radius:999px;transition:background .15s,color .15s}
+.dept a:hover{background:#eff3f9}.dept a.on{background:var(--g);color:#fff}
+main#view{flex:1}
+.ft{background:var(--gd);color:#c4d3ea;padding:48px max(4vw,16px) 24px;font-size:14px;position:relative;overflow:hidden}
+.ft::after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-160px;border:1px solid #ffffff12;box-shadow:0 0 0 60px #ffffff05}
+.ftg{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px;position:relative;z-index:1}
+.ft h4{color:var(--gold);font-size:14px;margin-bottom:12px;letter-spacing:.02em}.ft a{display:block;color:#c4d3ea;text-decoration:none;padding:4px 0;cursor:pointer}.ft a:hover{color:#fff}
+.ft .legal{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;position:relative;z-index:1}
+.bnav{display:none;position:sticky;bottom:0;background:#fffffff5;backdrop-filter:blur(10px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px 12px;z-index:20}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mut);text-decoration:none;min-width:60px;padding:6px 4px;border-radius:14px}
+.bnav a svg{width:22px;height:22px}.bnav a.on{color:var(--g);background:#e6efff}
+.m .dept,.m .hd1 .srch,.m .kitchip,.m .hact .acct,.m .ft,.m .ann{display:none}
+.m .bnav{display:flex}.m .hd1{padding:10px 14px;gap:10px}.m .hact{margin-left:auto}.m .wm{font-size:19px}.m .wm small{display:none}
+.m .msrch{display:flex}.m.v-studio .msrch{display:none}
+.msrch{display:none;padding:0 14px 10px}.msrch .srch{max-width:none}
+@media(max-width:760px){.demo .hide-s{display:none}.shell{border-radius:0;margin:0}.ftg{grid-template-columns:1fr 1fr}}
+</style>
+<div class="demo">
+  <span><b>KAABE PLATFORM</b> <span class="hide-s">· Working prototype — data is saved in this browser; payments run in labelled development mode</span></span>
+  <span class="row" style="flex:none;gap:8px">
+    <span class="seg" aria-label="Language"><button data-act="lang" data-arg="en" id="lgEn">EN</button><button data-act="lang" data-arg="so" id="lgSo">SO</button></span>
+    <span class="seg" aria-label="Preview"><button data-act="frame" data-arg="0" id="fmW">Website</button><button data-act="frame" data-arg="1" id="fmM">Mobile app</button></span>
+  </span>
+</div>
+<div class="shell" id="shell">
+  <div class="ann"><span>Free pre-press review on every order</span><span>Delivery across Somalia</span><span>Corporate accounts &amp; bulk pricing</span></div>
+  <header class="hd">
+    <div class="hd1">
+      <a class="wm" href="#home" aria-label="Kaabe home"><span class="mk">K</span><span>KAABE<small>STATIONERY &amp; BRANDING</small></span></a>
+      <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search products and templates"></label>
+      <div class="hact">
+        <button class="kitchip" data-act="go" data-arg="brand" id="kitChip"></button>
+        <button class="ib" data-act="notes" aria-label="Notifications" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg><span class="ct" id="noteCt" hidden></span></button>
+        <a class="ib" href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="ct" id="cartCt" hidden></span></a>
+        <a class="btn p sm acct" id="acctBtn" href="#account"></a>
+      </div>
+    </div>
+    <div class="msrch"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q2" type="search" autocomplete="off" aria-label="Search"></label></div>
+    <nav class="dept" id="dept" aria-label="Primary"></nav>
+  </header>
+  <main id="view"></main>
+  <footer class="ft">
+    <div class="ftg">
+      <div><div class="wm" style="color:#fff"><span class="mk">K</span><span>KAABE</span></div><p style="max-width:320px" data-i="ft.about"></p></div>
+      <div><h4 data-i="ft.shop"></h4><a href="#shop" data-i="nav.shop"></a><a href="#promo" data-i="nav.promo"></a><a href="#templates" data-i="nav.templates"></a><a href="#corporate" data-i="nav.corporate"></a></div>
+      <div><h4 data-i="ft.services"></h4><a href="#studio" data-i="nav.studio"></a><a href="#printing" data-i="nav.printing"></a><a href="#track" data-i="nav.track"></a><a href="#status">Platform status</a></div>
+      <div><h4 data-i="ft.support"></h4><span class="tiny">Sample contact details</span><a>support@kaabe.demo</a><a>+252 61 000 0000</a><a data-act="go" data-arg="admin">Staff console</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Kaabe Stationery · Your Brand. On Everything.</span><span>Prototype · no live payments · original sample assets</span></div>
+  </footer>
+  <nav class="bnav" id="bnav" aria-label="App navigation"></nav>
+</div>
+<div class="modal" id="modal" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>

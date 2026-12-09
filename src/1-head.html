@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaabe Stationery Platform</title>
+<meta name="claude:search" content="A working prototype of a corporate branding and printing marketplace with a shop, a brand kit manager, one-click brand application across product mockups, a layered design studio, cart and quotation requests, order tracking and a staff administration console. It looks like a premium forest-green and champagne-gold e-commerce site with a mobile app view, similar to a web-to-print store combined with an online design editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Poppins:wght@400;600;800&family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@400;700;800&family=Lora:wght@400;600;700&family=Oswald:wght@400;600;700&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium corporate print house — calm, spacious, trustworthy
+   IDEA: the Brand Kit is a stamp; one press lands it on every product
+   PICTURE: real layered product templates re-drawn live in the customer's brand
+   COLOUR and TYPE: forest green #1747b6, champagne gold #7cc4ff, warm white; Manrope headings, Inter body
+   LAYOUT: store header + department bar; 3-pane studio; admin console; mobile app shell with bottom nav */
+:root{--g:#1747b6;--gd:#0b2a6b;--g2:#2563eb;--gold:#7cc4ff;--gold2:#2f8fe0;--cream:#eaf4ff;--bg:#f5f8fd;--ink:#0f1b33;--mut:#5f6f88;--line:#e2e8f2;--soft:#eef3fb;--card:#fff;--sh1:0 1px 2px #0b2a6b14,0 6px 20px #0b2a6b0d;--sh2:0 2px 6px #0b2a6b1a,0 18px 44px #0b2a6b24;--ok:#2f7d4f;--warn:#9a5f0c;--err:#b3261e;--blue:#2563eb;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#e3e9f3;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--g)}a.btn,a.wm,a.ib{text-decoration:none}
+:focus-visible{outline:3px solid #8db8f5;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;transition:background .18s,box-shadow .18s,transform .18s}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--g);color:#fff;box-shadow:0 6px 16px #1747b633}.btn.p:hover{background:var(--gd);box-shadow:0 10px 24px #1747b645}
+.btn.gold{background:var(--gold);color:var(--gd);box-shadow:0 8px 22px #7cc4ff40}.btn.gold:hover{background:#a5d8ff}
+.btn.o{border:1px solid #d3dceb;background:#fff;color:var(--g)}.btn.o:hover{border-color:var(--g)}
+.btn.gh{color:var(--g);padding-inline:8px}.btn.danger{color:var(--err);border:1px solid #efd2cf;background:#fff}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:13px}.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.input,.select,textarea.input{width:100%;min-height:44px;border:1px solid #d6dfec;border-radius:12px;padding:10px 13px;background:#fff;font-size:15px;transition:border-color .15s,box-shadow .15s}.input:focus,.select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px #1747b61a}
+textarea.input{min-height:90px;resize:vertical}
+.lbl{display:block;font-size:12.5px;font-weight:700;color:#3a4b66;margin:12px 0 5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 0}
+.muted{color:var(--mut)}.small{font-size:13px}.tiny{font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh1)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e3edff;color:var(--g);white-space:nowrap}
+.pill.w{background:#fbf0dc;color:var(--warn)}.pill.e{background:#fbe4e2;color:var(--err)}.pill.n{background:#eef1ef;color:#4f5f78}.pill.b{background:#e6edfc;color:#1d4ed8}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #0001;vertical-align:middle}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t td.n,.t th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:60;max-width:92vw;box-shadow:0 8px 30px #0003}
+.modal{position:fixed;inset:0;background:#0b2a6b99;display:grid;place-items:center;padding:14px;z-index:50}
+.dlg{background:#fff;border-radius:22px;width:min(100%,920px);max-height:92vh;overflow:auto;box-shadow:0 24px 80px #0004}
+.dlg.sm{width:min(100%,520px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dlg-h h3{font-size:19px}.dlg-b{padding:18px 20px}
+.x{font-size:26px;line-height:1;color:var(--mut);width:40px;height:40px;border-radius:8px}.x:hover{background:var(--soft)}
+.mock{background:radial-gradient(120% 90% at 50% 30%,#ffffff 0,#edf2fa 62%,#e2e8f2 100%);border-radius:14px;overflow:hidden;display:grid;place-items:center}.mock svg{display:block;width:100%;height:auto}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed #cbd6e6;border-radius:20px;background:#fff}
+</style>
+</head>

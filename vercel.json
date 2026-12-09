@@ -1,0 +1,18 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/admin", "destination": "/#admin", "permanent": false },
+    { "source": "/dashboard", "destination": "/#admin", "permanent": false },
+    { "source": "/studio", "destination": "/#studio", "permanent": false },
+    { "source": "/shop", "destination": "/#shop", "permanent": false },
+    { "source": "/brand", "destination": "/#brand", "permanent": false },
+    { "source": "/track", "destination": "/#track", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] }
+  ]
+}
