@@ -6,5 +6,7 @@ document.addEventListener('submit',e=>{const f=e.target;const h=FORM[f.dataset.f
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 window.addEventListener('hashchange',route);
 let lastM=null,rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=isM();if(m!==lastM){lastM=m;ST.fitNext=true;render()}},150)});
+$$('img[data-logo]').forEach(i=>{if(KLOGO[i.dataset.logo])i.src=KLOGO[i.dataset.logo]});{const l=document.createElement('link');l.rel='icon';l.href=KLOGO.mark;document.head.appendChild(l)}
 load();LANG=DB.session.lang||'en';lastM=isM();route();
 (async()=>{try{if(window.claude&&typeof window.claude.use==='function')DL=await window.claude.use('downloads')}catch(e){DL=null}})();
+(async()=>{KLOGO.wordBlue=await tintLogo(KLOGO.wordNavy,'#3e9be7');KLOGO.full2=await tintLogo(KLOGO.full,'#3e9be7');KAABE_KIT.logo2=KLOGO.full2;$$('img[data-logo=wordBlue]').forEach(i=>i.src=KLOGO.wordBlue);if(['home','shop','promo','templates','corporate','studio'].includes(S.view)&&!document.activeElement.matches('input,textarea,select'))render()})();
